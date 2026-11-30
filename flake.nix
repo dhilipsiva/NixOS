@@ -208,6 +208,19 @@
               inherit (releases.slack) hash;
             };
           };
+          # nixpkgs' bun node_modules hash for 2.2.5 is stale at this pin; a later
+          # nixpkgs version is taken as is. The desktop client reuses the CLI's
+          # node_modules and binary.
+          opencode =
+            if apps.opencode.version == "2.2.5" then
+              apps.opencode.overrideAttrs (old: {
+                node_modules = old.node_modules.overrideAttrs {
+                  outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
+                };
+              })
+            else
+              apps.opencode;
+          opencode-desktop = apps.opencode-desktop.override { inherit (final) opencode; };
           # Claude's upstream 'stable' channel intentionally trails 'latest'.
           claude-code = apps.claude-code.override {
             manifest = builtins.fromJSON (builtins.readFile ./pkgs/claude-code-manifest.json);

@@ -25,6 +25,8 @@
     vscode
     code-cursor
     codex
+    opencode
+    opencode-desktop
     claude-code
     chatgpt
     claude-desktop
