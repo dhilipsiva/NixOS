@@ -25,6 +25,7 @@
     vscode
     code-cursor
     codex
+    nixpkgs-apps.codegraph
     opencode
     opencode-desktop
     claude-code
