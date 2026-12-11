@@ -28,7 +28,10 @@ let
       outputHashes."nibli-engine-0.2.0" = "sha256-NRlhLyP1nISGbEvrBeOJtM3Umol8nb68yN0FSbnDku8=";
     };
     nativeBuildInputs = [ pkgs.pkg-config ];
-    buildInputs = [ pkgs.gtk4 ];
+    buildInputs = [
+      pkgs.gtk4
+      pkgs.sqlite
+    ];
     buildFeatures = [ "desktop-ui" ];
     cargoBuildFlags = [
       "-p"
