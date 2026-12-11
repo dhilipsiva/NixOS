@@ -86,8 +86,8 @@ let
       yoga.pkgs.intel-media-driver == pkgs.intel-media-driver;
     "yoga.pkgs.intel-compute-runtime == pkgs.intel-compute-runtime" =
       yoga.pkgs.intel-compute-runtime == pkgs.intel-compute-runtime;
-    "yoga.pkgs.level-zero == yoga.pkgs.nixpkgs-apps.level-zero" =
-      yoga.pkgs.level-zero == yoga.pkgs.nixpkgs-apps.level-zero;
+    "yoga.pkgs.intel-npu-level-zero == yoga.pkgs.nixpkgs-apps.level-zero" =
+      yoga.pkgs.intel-npu-level-zero == yoga.pkgs.nixpkgs-apps.level-zero;
     "builtins.elem \"render\" c.users.users.dhilipsiva.extraGroups" =
       builtins.elem "render" c.users.users.dhilipsiva.extraGroups;
     "c.services.ollama.package == yoga.pkgs.ollama-vulkan" =

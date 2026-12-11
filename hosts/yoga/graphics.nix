@@ -13,19 +13,18 @@
   # 26.31 aborted in command_stream_receiver.cpp on clinfo. The release builds
   # (26.1.6 and 26.18.38308.1) were verified on the Arc 140V on 2026-10-04:
   # H.264/HEVC/VP9/AV1 decode, H.264/HEVC/AV1 encode and OpenCL enumeration.
-  # level-zero follows nixpkgs-apps because the NPU driver, its compiler and
-  # openvino-npu are built against that loader; a newer loader with the older
-  # GPU driver is the supported direction. The compute runtime keeps the
-  # release level-zero as its build input so it is exactly the binary-cached
-  # derivation that was tested, not a local rebuild against newer headers.
+  # Scope the newer Level Zero loader to NPU packages through explicit arguments.
+  # Core applications and the GPU compute runtime keep the release loader and
+  # its tested dependency graph.
   nixpkgs.overlays = [
     (final: prev: {
-      inherit (final.nixpkgs-apps) level-zero;
+      intel-npu-level-zero = final.nixpkgs-apps.level-zero;
       intel-compute-runtime = prev.intel-compute-runtime.override { inherit (prev) level-zero; };
       intel-npu-compiler = final.callPackage ../../pkgs/intel-npu-compiler.nix { };
       intel-npu-driver =
         (final.nixpkgs-apps.intel-npu-driver.override {
           openvino-intel-npu-compiler = final.intel-npu-compiler;
+          level-zero = final.intel-npu-level-zero;
         }).overrideAttrs
           (old: {
             version = "1.39.1";
@@ -44,8 +43,12 @@
               ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler.so $out/lib/
             '';
           });
-      openvino-npu = final.callPackage ../../pkgs/openvino-npu.nix { };
-      npu-smoke = final.callPackage ../../pkgs/npu-smoke.nix { };
+      openvino-npu = final.callPackage ../../pkgs/openvino-npu.nix {
+        level-zero = final.intel-npu-level-zero;
+      };
+      npu-smoke = final.callPackage ../../pkgs/npu-smoke.nix {
+        level-zero = final.intel-npu-level-zero;
+      };
       ollama-vulkan = final.callPackage ../../pkgs/ollama-vulkan.nix { };
     })
   ];

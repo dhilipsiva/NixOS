@@ -15,7 +15,7 @@ pkgs.runCommand "npu-runtime-check"
       pkgs.lib.makeLibraryPath [
         p.intel-npu-driver
         p.intel-npu-compiler
-        p.level-zero
+        p.intel-npu-level-zero
       ]
     }
     python3 - <<'PY'
