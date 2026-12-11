@@ -76,7 +76,7 @@ screen use a 32-pixel Terminus font.
   managed launcher, NVIDIA/Vulkan selection, GameMode and writable initial
   quality settings (`hosts/desktop/applications.nix`). OBS is enabled only on
   the ThinkPad and Yoga.
-- **ThinkPad differences:** the laptop keeps its LUKS root with the scripted
+- **ThinkPad differences:** the laptop keeps its LUKS root with the systemd
   initrd, systemd-boot without Secure Boot, suspend on lid close, Intel/NVIDIA
   PRIME offload, Flatpak for Sober (Roblox) and native OBS (`hosts/thinkpad/`).
 - **Yoga differences:** the Yoga Slim 7 keeps its owner-installed unencrypted
@@ -94,7 +94,7 @@ screen use a 32-pixel Terminus font.
 ## Stable releases and updates
 
 NixOS and Home Manager track the latest released stable series, currently
-[26.05](https://nixos.org/blog/announcements/2026/nixos-2605/). The desktop's
+[26.11](https://nixos.org/download/). The desktop's
 `system.stateVersion = "25.11"` preserves the installed system's compatibility
 settings; it does **not** select software versions. Home Manager starts at
 `26.05` because it is new on this installation. Each host keeps its own anchors

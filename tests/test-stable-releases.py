@@ -191,6 +191,10 @@ class StableReleaseTests(unittest.TestCase):
             "assets": [{"name": "binary", "digest": "sha256:" + "a" * 64}],
         }
         self.assertEqual(updater.github_pin(release, "binary")["version"], "1.2.3")
+        codex = dict(release, tag_name="rust-v0.177.1")
+        self.assertEqual(updater.github_pin(codex, "binary", "rust-v")["version"], "0.177.1")
+        with self.assertRaises(ValueError):
+            updater.github_pin(dict(codex, tag_name="rust-v0.178.0-rc1"), "binary", "rust-v")
         for field in ("draft", "prerelease"):
             with self.assertRaises(ValueError):
                 updater.github_pin(dict(release, **{field: True}), "binary")

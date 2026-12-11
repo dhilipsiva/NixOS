@@ -258,9 +258,9 @@ Immutable `/etc` is the last deferred modernisation. It hides the on-disk `/etc`
 that holds state, so it must be rehearsed and migrated with someone at the
 machine. Do it on the ThinkPad first, then the desktop. Steps:
 
-1. Move the laptop to `boot.initrd.systemd.enable = true` (a prerequisite of the
-   overlay; systemd-cryptsetup unlocks the LUKS root). Rehearse in the VM, stage,
-   reboot, confirm the passphrase prompt and login.
+1. NixOS 26.11 requires the systemd initrd; the upgrade preserves the existing
+   LUKS device and uses systemd-cryptsetup to unlock it. Confirm the passphrase
+   prompt and login after the manual upgrade reboot before migrating `/etc`.
 2. Inventory unmanaged `/etc` state on the real machine as root:
    `find /etc -xtype f ! -lname '/etc/static/*'`, plus `/etc/machine-id`,
    `/etc/ssh/ssh_host_*` (the sops identity), `/etc/NetworkManager/system-connections`

@@ -24,7 +24,7 @@ let
       c.boot.loader.systemd-boot.configurationLimit == 5;
     "!c.boot.loader.systemd-boot.editor" = !c.boot.loader.systemd-boot.editor;
     "!(c.boot.lanzaboote.enable or false)" = !(c.boot.lanzaboote.enable or false);
-    "c.boot.initrd.systemd.enable" = c.boot.initrd.systemd.enable;
+    "c.boot.initrd.enable" = c.boot.initrd.enable;
     "c.boot.kernelPackages.kernel.version == channels.linux.version" =
       c.boot.kernelPackages.kernel.version == channels.linux.version;
     "c.system.stateVersion == \"26.05\"" = c.system.stateVersion == "26.05";

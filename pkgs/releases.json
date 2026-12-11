@@ -1,70 +1,74 @@
 {
   "atuin": {
-    "version": "18.24.4",
-    "hash": "sha256:788cff5b3903ca7f1f5bdff3e4b4975c38b3c20385176a49b01ad1bea5b37636"
+    "version": "18.27.0",
+    "hash": "sha256:c6405dd5d6b55b457d158b50f35e8746a731af9b61d1878e340ad43dc5835463"
   },
   "herdr": {
     "version": "0.9.5",
     "hash": "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
   },
   "ollama": {
-    "version": "0.40.14",
-    "hash": "sha256:993e83d08c3d13d17c55009a3e2664c8a25445e644aec3a68bef5abb6abce67d"
+    "version": "0.40.21",
+    "hash": "sha256:cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b"
   },
   "python": {
-    "version": "3.15.2",
-    "hash": "sha256-i1U20oAULs9s3+FdEqIbocZeMAu/eyio0M24SVdXl94="
+    "version": "3.15.3",
+    "hash": "sha256-VmYvmqQQ4Ed5d7IdzaX4GITl4Ag8kV5yWdL0zN5Psag="
   },
   "slack": {
-    "version": "4.53.276",
-    "hash": "sha256-iXTGqbP/1O8JztRAOsqkRNdD0ROhhVBNWh3EBb5G50Y="
+    "version": "4.53.292",
+    "hash": "sha256-xjFqfRXrwXUnoof4iqJ77YmGmxXzLFq+YQR1wTTJEP0="
   },
   "uv": {
-    "version": "0.13.7",
-    "hash": "sha256:287491da03f2a785c70fa75b13e1f849918c2f2b5415fe84876b8214eeb792f9"
+    "version": "0.13.14",
+    "hash": "sha256:9d643b9d7195db774996f9d1eaf6a3ca9e0a48dded21572014cc0b24ef551c26"
   },
   "linux": {
-    "version": "7.3.1",
-    "hash": "sha256:fa595aad93734f829c963c2a90ef7c3673224fd7fdae7b49406e397cde2de231"
+    "version": "7.3.8",
+    "hash": "sha256:92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec"
   },
   "intel-npu-compiler": {
-    "version": "1.38.0",
-    "hash": "sha256:1efcd4b60c22abee751d8f2705962cbcc2a569de45c7e0e670cf08afbfcdc1d2",
-    "url": "https://github.com/intel/linux-npu-driver/releases/download/v1.38.0/linux-npu-driver-v1.38.0.20260910-34487311128-ubuntu2404.tar.gz"
+    "version": "1.39.1",
+    "hash": "sha256:884a461b152281f259cd6759a8ae17a77968712b939543607360ec562d4741fc",
+    "url": "https://github.com/intel/linux-npu-driver/releases/download/v1.39.1/linux-npu-driver-v1.39.1.20261119-44517102376-ubuntu2404.tar.gz"
   },
   "openvino-npu": {
-    "version": "2026.4.1",
-    "url": "https://files.pythonhosted.org/packages/7f/8b/d2fb2611cd8160cb4c0e5401b9d87312961d77891eade431381e396a8d83/openvino-2026.4.1-22982-cp313-cp313-manylinux_2_28_x86_64.whl",
-    "hash": "sha256:a9b637846c579d7b81b17b6585e0c7b1947574e8d13cf83d7307ce50cd2c352e"
+    "version": "2026.5.1",
+    "url": "https://files.pythonhosted.org/packages/96/64/af9e527e236ab98e420230743bded3dcb059e6d11f244e928982a4b1689a/openvino-2026.5.1-23908-cp313-cp313-manylinux_2_28_x86_64.whl",
+    "hash": "sha256:8a237a208e312063189f97240c7f706382c6e5044ea5d30a0fc1c0ffe7df2d06"
   },
   "antigravity-cli": {
-    "version": "1.4.12",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.4.12-4768735748292608/linux-x64/cli_linux_x64.tar.gz",
-    "hash": "sha512:ea01c73b772187bca928852cf96235f0d846d6da5ebdac188b9ae719597465737f325540d483ee5f3f62d151029001713344972a187ddfb98cc7b97f7204b7f4"
+    "version": "1.5.29",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-x64/cli_linux_x64.tar.gz",
+    "hash": "sha512:c1a8daa2fba8a7e03d2281c524bf48ff8f76d83d8f91b8dda24d9638b913eed3c98a83bc7b2d3e46ca285ce908bc363ac0d04332a37b53ffa24bab989f892c26"
   },
   "zcode-cli": {
-    "version": "3.17.2",
-    "url": "https://cdn-zcode.z.ai/zcode/electron/releases/3.17.2/zcode-server-linux-x64.tar.gz",
-    "hash": "sha256:88a41b337faa3f578a1fd68c1f28025fa0385a391eacfbac34b819653b8938e3",
-    "resourcesUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/3.17.2/linux-x64/ZCode-3.17.2-linux-x64.AppImage",
-    "resourcesHash": "sha256-SlItRXJ0VBiMVoMyda5bTViKw7K4fu3uX32Y+FU6EuE="
+    "version": "4.2.0",
+    "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/zcode-server-linux-x64.tar.gz",
+    "hash": "sha256:c7fc93608985c22f552bc4abd5841c63766bb7e1d68778c78542274e92144398",
+    "resourcesUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-x64/ZCode-4.2.0-linux-x64.AppImage",
+    "resourcesHash": "sha256-Nq1WP0WXVcBp3xecq84oxRxQjrPBAJTIPJzEraaJfUw="
   },
   "obs-studio": {
-    "version": "33.0.1",
-    "hash": "sha256:c8d3a8f69a0f17970ac0a8f2a2462f1bc4dacd324f6da0c4b408d442d4798913"
+    "version": "33.0.3",
+    "hash": "sha256:784879e4ce0c5cc69a34bb6ae0ed7f0a7c5fad59950ba04c3b43614f1df41a0c"
   },
   "hyprlock": {
-    "version": "0.9.7",
-    "hash": "sha256-ARRXkFcP+r0x6bUoxRe9zK52825y1zPwDCaW2cO/LIg="
+    "version": "0.9.8",
+    "hash": "sha256-W2voib9O4e9PL9YdeYrj9AwBoiCpLjq774+k9SDs/CM="
   },
   "chatgpt": {
-    "version": "26.1103.31037",
-    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1103.31037_amd64.deb",
-    "hash": "sha256:32fed80ad3f8caf666e5860022361e9709d64aa318cfb19f548e8b458d4f6793"
+    "version": "26.1209.21633",
+    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.21633_amd64.deb",
+    "hash": "sha256:6c77f91499b4c264a414bee114ab697880a8491c9629556bc29483ed2148ea8b"
   },
   "claude-desktop": {
-    "version": "4.23118.0",
-    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_4.23118.0_amd64.deb",
-    "hash": "sha256:1ad996e8caab05c9b374646051c40cb6bb9d84f371756f15b8d3728897515a97"
+    "version": "19.9903.1",
+    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.1_amd64.deb",
+    "hash": "sha256:8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3"
+  },
+  "codex": {
+    "version": "0.177.1",
+    "hash": "sha256:adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3"
   }
 }

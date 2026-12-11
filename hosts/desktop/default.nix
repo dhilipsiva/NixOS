@@ -125,7 +125,6 @@
   # ESP on the other SSD and remains selectable from the firmware boot menu.
   # systemd runs the initrd (the modern NixOS stage 1); Lanzaboote signs the
   # resulting UKIs (secure-boot.nix) and applies the loader settings below.
-  boot.initrd.systemd.enable = true;
   boot.loader = {
     efi = {
       canTouchEfiVariables = true;

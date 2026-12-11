@@ -27,7 +27,6 @@
   hardware.cpu.intel.updateMicrocode = true;
   # systemd stage 1 on the plain ext4 root. Five generations fit the 1 GiB ESP
   # beside the protected recovery copy of the original installation.
-  boot.initrd.systemd.enable = true;
   boot.loader = {
     systemd-boot = {
       enable = true;

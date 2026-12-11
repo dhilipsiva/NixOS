@@ -63,11 +63,11 @@
 
   # Journald rotates automatically; never sweep home directories, models, or
   # project caches.
-  services.journald.extraConfig = ''
-    SystemMaxUse=1G
-    SystemKeepFree=5G
-    MaxRetentionSec=30day
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "1G";
+    SystemKeepFree = "5G";
+    MaxRetentionSec = "30day";
+  };
 
   nixpkgs.config = {
     allowUnfree = true;

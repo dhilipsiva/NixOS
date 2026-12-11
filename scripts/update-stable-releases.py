@@ -211,10 +211,10 @@ def no_downgrade(name, old, new):
         raise ValueError(f"Refusing to downgrade {name}: {old} -> {new}")
 
 
-def github_pin(release, asset_name):
+def github_pin(release, asset_name, prefix="v"):
     if release["prerelease"] or release["draft"]:
         raise ValueError("Upstream returned a draft or prerelease")
-    version = release["tag_name"].removeprefix("v")
+    version = release["tag_name"].removeprefix(prefix)
     version_tuple(version)
     asset = next(a for a in release["assets"] if a["name"] == asset_name)
     digest = asset.get("digest", "")
@@ -338,7 +338,12 @@ def update(repo, check_only=False):
 
     for name, (project, prefix) in GITHUB_CHANNELS.items():
         url = f"https://api.github.com/repos/{project}/releases/latest"
-        channels[name] = {"version": release_version(json.loads(fetch(url)), prefix), "source": url}
+        release = json.loads(fetch(url))
+        channels[name] = {"version": release_version(release, prefix), "source": url}
+        if name == "codex":
+            pins[name] = github_pin(release, "codex-package-x86_64-unknown-linux-musl.tar.gz", prefix)
+            if name in old_pins:
+                no_downgrade(name, old_pins[name]["version"], pins[name]["version"])
     hyprlock_version = channels['hyprlock']['version']
     if old_pins.get('hyprlock', {}).get('version') != hyprlock_version:
         # Hyprlock has no source release asset with a published digest. Pin the

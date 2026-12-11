@@ -9,7 +9,7 @@
     };
     # Keep NixOS and Home Manager on the newest released stable series together.
     # The maintenance updater advances both branches after an official release.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # Selected applications need newer stable upstream releases than the NixOS
     # release branch carries. This supplies packages only, never NixOS modules.
@@ -35,7 +35,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -149,7 +149,6 @@
             source = inputs.claude-desktop-src;
           };
           inherit (apps)
-            codex
             zed-editor
             fish
             fuzzel
@@ -160,9 +159,20 @@
             google-chrome
             hyprland
             hypridle
-            uwsm
             xdg-desktop-portal-hyprland
             ;
+          codex = newer apps.codex releases.codex.version (apps.callPackage ./pkgs/codex.nix { });
+          uwsm = newer apps.uwsm "0.27.3" (
+            apps.uwsm.overrideAttrs {
+              version = "0.27.3";
+              src = apps.fetchFromGitHub {
+                owner = "Vladimir-csp";
+                repo = "uwsm";
+                tag = "v0.27.3";
+                hash = "sha256-nYw6Y+kOsCqayV6zgj+wnyQmckieRlRkvcDv447kGWY=";
+              };
+            }
+          );
           atuin = newer apps.atuin releases.atuin.version (apps.callPackage ./pkgs/atuin.nix { });
           uv = newer apps.uv releases.uv.version (apps.callPackage ./pkgs/uv.nix { });
           herdr = newer apps.herdr releases.herdr.version (apps.callPackage ./pkgs/herdr.nix { });

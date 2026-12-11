@@ -23,14 +23,26 @@
       inherit (final.nixpkgs-apps) level-zero;
       intel-compute-runtime = prev.intel-compute-runtime.override { inherit (prev) level-zero; };
       intel-npu-compiler = final.callPackage ../../pkgs/intel-npu-compiler.nix { };
-      intel-npu-driver = final.nixpkgs-apps.intel-npu-driver.overrideAttrs (old: {
-        postFixup = (old.postFixup or "") + ''
-          # vcl_symbols.hpp uses an absolute path beside the driver, not the
-          # dynamic loader search path. Both compiler libraries must live here.
-          ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler_loader.so $out/lib/
-          ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler.so $out/lib/
-        '';
-      });
+      intel-npu-driver =
+        (final.nixpkgs-apps.intel-npu-driver.override {
+          openvino-intel-npu-compiler = final.intel-npu-compiler;
+        }).overrideAttrs
+          (old: {
+            version = "1.39.1";
+            src = final.fetchFromGitHub {
+              owner = "intel";
+              repo = "linux-npu-driver";
+              tag = "v1.39.1";
+              fetchSubmodules = true;
+              hash = "sha256-VbGBQAFN7pjeyyYZdSidqGOWixbggfteYLuZx6UNVc4=";
+            };
+            postFixup = (old.postFixup or "") + ''
+          # Keep the matching compiler discoverable beside the driver for
+          # clients that resolve runtime libraries from this directory.
+              ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler_loader.so $out/lib/
+              ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler.so $out/lib/
+            '';
+          });
       openvino-npu = final.callPackage ../../pkgs/openvino-npu.nix { };
       npu-smoke = final.callPackage ../../pkgs/npu-smoke.nix { };
       ollama-vulkan = final.callPackage ../../pkgs/ollama-vulkan.nix { };
