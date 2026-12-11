@@ -1,0 +1,8 @@
+--- a/third_party/cmake/FindLevelZero.cmake
++++ b/third_party/cmake/FindLevelZero.cmake
+@@ -27 +27,5 @@
+ add_library(ze_loader ALIAS PkgConfig::LevelZero)
++
++# Keep the 1.39 UMD headers target when using the system Level Zero loader.
++add_library(ze_api_headers INTERFACE)
++target_include_directories(ze_api_headers SYSTEM INTERFACE ${LevelZero_INCLUDE_DIRS})

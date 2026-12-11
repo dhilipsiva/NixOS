@@ -29,6 +29,7 @@
         }).overrideAttrs
           (old: {
             version = "1.39.1";
+            patches = (old.patches or [ ]) ++ [ ../../pkgs/intel-npu-system-level-zero.patch ];
             src = final.fetchFromGitHub {
               owner = "intel";
               repo = "linux-npu-driver";
