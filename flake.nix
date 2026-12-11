@@ -177,13 +177,20 @@
           uv = newer apps.uv releases.uv.version (apps.callPackage ./pkgs/uv.nix { });
           herdr = newer apps.herdr releases.herdr.version (apps.callPackage ./pkgs/herdr.nix { });
           hyprlock = newer apps.hyprlock releases.hyprlock.version (
-            apps.hyprlock.overrideAttrs {
+            apps.hyprlock.overrideAttrs (old: {
               inherit (releases.hyprlock) version;
               src = apps.fetchurl {
                 url = "https://github.com/hyprwm/hyprlock/archive/refs/tags/v${releases.hyprlock.version}.tar.gz";
                 inherit (releases.hyprlock) hash;
               };
-            }
+              # This compatibility fix is already included in release 0.9.8.
+              patches = builtins.filter (
+                patch: !prev.lib.hasSuffix "hyprgraphics-0.8.0-compatibility.patch" (toString patch)
+              ) (old.patches or [ ]);
+              meta = old.meta // {
+                changelog = "https://github.com/hyprwm/hyprlock/releases/tag/v${releases.hyprlock.version}";
+              };
+            })
           );
           # OBS 33's plugin layout needs its matching package wrapper. The
           # NixOS module still comes from the stable operating-system input.
