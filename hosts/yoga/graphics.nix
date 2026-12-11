@@ -37,8 +37,8 @@
               hash = "sha256-VbGBQAFN7pjeyyYZdSidqGOWixbggfteYLuZx6UNVc4=";
             };
             postFixup = (old.postFixup or "") + ''
-          # Keep the matching compiler discoverable beside the driver for
-          # clients that resolve runtime libraries from this directory.
+              # Keep the matching compiler discoverable beside the driver for
+              # clients that resolve runtime libraries from this directory.
               ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler_loader.so $out/lib/
               ln -s ${final.intel-npu-compiler}/lib/libopenvino_intel_npu_compiler.so $out/lib/
             '';
