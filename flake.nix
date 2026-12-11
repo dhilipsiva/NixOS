@@ -185,6 +185,9 @@
               };
             }
           );
+          # OBS 33's plugin layout needs its matching package wrapper. The
+          # NixOS module still comes from the stable operating-system input.
+          wrapOBS = apps.wrapOBS;
           obs-studio = newer apps.obs-studio releases.obs-studio.version (
             import ./pkgs/obs-studio.nix { pkgs = apps; }
           );
