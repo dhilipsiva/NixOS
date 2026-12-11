@@ -74,7 +74,7 @@
            .push(status_label(theme, format!("F{}", greeter.kb_power)));
 --- a/crates/tuigreet/src/keyboard.rs
 +++ b/crates/tuigreet/src/keyboard.rs
-@@ -156,6 +156,27 @@
+@@ -156,6 +156,26 @@
        greeter.mode = Mode::Sessions;
      },
 
@@ -87,7 +87,6 @@
 +    }) => {
 +      greeter.previous_mode = match greeter.mode {
 +        Mode::Users
-+        | Mode::Command
 +        | Mode::Sessions
 +        | Mode::Power
 +        | Mode::Background => greeter.previous_mode,
@@ -102,7 +101,7 @@
      // F12 will display the user selection menu. If we are already in one of the
      // popup screens, we set the previous screen as being the current previous
      // screen.
-@@ -536,6 +557,29 @@
+@@ -536,6 +556,29 @@
        sessions::{Session, SessionSource},
      },
    };
