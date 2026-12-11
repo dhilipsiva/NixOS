@@ -690,7 +690,7 @@
             ''
               find ${self} -name '*.nix' -print0 | xargs -0 nixfmt --check
               deadnix --fail ${self}
-              ruff check ${self}/scripts ${self}/tests
+              ruff check --no-cache ${self}/scripts ${self}/tests
               touch "$out"
             '';
 
