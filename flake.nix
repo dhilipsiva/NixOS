@@ -148,6 +148,13 @@
           claude-desktop = apps.callPackage ./pkgs/claude-desktop.nix {
             source = inputs.claude-desktop-src;
           };
+          vscode = prev.vscode.overrideAttrs (old: {
+            # Bind both upstream POSIX-shell launchers before GApps wrapping.
+            postInstall = (old.postInstall or "") + ''
+              substituteInPlace "$out/bin/code" "$out/lib/vscode/bin/code" \
+                --replace-quiet '#!/usr/bin/env sh' '#!${prev.runtimeShell}'
+            '';
+          });
           inherit (apps)
             zed-editor
             fish
