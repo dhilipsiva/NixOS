@@ -103,7 +103,8 @@ settings; it does **not** select software versions. Home Manager starts at
 Selected applications come from a separate `nixpkgs-apps` input that tracks
 Nixpkgs master for package definitions only, instantiated once and exposed as
 `pkgs.nixpkgs-apps`. Where packaging trails upstream, `pkgs/` supplies
-checksum-pinned stable releases. Rust uses rust-overlay's stable channel. The OS
+checksum-pinned stable releases. Rust uses rust-overlay's stable channel.
+NVIDIA hosts use the checksum-pinned official Ollama CUDA distribution. The OS
 modules and core dependencies stay on the NixOS release branch; a stable OS does
 not imply every bundled dependency is the newest upstream release.
 

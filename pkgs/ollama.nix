@@ -1,5 +1,5 @@
-# Official stable CPU/CUDA distribution while Nixpkgs trails upstream. Keep the
-# release and checksum together; do not substitute an unpinned 'latest' URL.
+# Official stable CPU/CUDA distribution, also used when Nixpkgs trails upstream.
+# Keep the release and checksum together; never use an unpinned 'latest' URL.
 {
   lib,
   stdenv,

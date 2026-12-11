@@ -213,7 +213,8 @@
             ];
           };
           ollama = newer apps.ollama releases.ollama.version ollamaRelease;
-          ollama-cuda = newer apps.ollama-cuda releases.ollama.version ollamaRelease;
+          # NVIDIA hosts use the checksum-pinned upstream CUDA distribution.
+          ollama-cuda = ollamaRelease;
           slack = apps.slack.overrideAttrs {
             inherit (releases.slack) version;
             src = apps.fetchurl {
