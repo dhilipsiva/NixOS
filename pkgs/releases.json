@@ -1,15 +1,15 @@
 {
   "atuin": {
-    "version": "18.27.0",
-    "hash": "sha256:c6405dd5d6b55b457d158b50f35e8746a731af9b61d1878e340ad43dc5835463"
+    "version": "18.28.0",
+    "hash": "sha256:f497f5c9af88c45f2015683330d292939ede572283f86b11bf97102d221e0119"
   },
   "herdr": {
     "version": "0.9.5",
     "hash": "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
   },
   "ollama": {
-    "version": "0.40.21",
-    "hash": "sha256:cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b"
+    "version": "0.40.22",
+    "hash": "sha256:6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2"
   },
   "python": {
     "version": "3.15.3",
@@ -20,8 +20,8 @@
     "hash": "sha256-xjFqfRXrwXUnoof4iqJ77YmGmxXzLFq+YQR1wTTJEP0="
   },
   "uv": {
-    "version": "0.13.14",
-    "hash": "sha256:9d643b9d7195db774996f9d1eaf6a3ca9e0a48dded21572014cc0b24ef551c26"
+    "version": "0.13.15",
+    "hash": "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
   },
   "linux": {
     "version": "7.3.8",
@@ -38,9 +38,9 @@
     "hash": "sha256:8a237a208e312063189f97240c7f706382c6e5044ea5d30a0fc1c0ffe7df2d06"
   },
   "antigravity-cli": {
-    "version": "1.5.29",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-x64/cli_linux_x64.tar.gz",
-    "hash": "sha512:c1a8daa2fba8a7e03d2281c524bf48ff8f76d83d8f91b8dda24d9638b913eed3c98a83bc7b2d3e46ca285ce908bc363ac0d04332a37b53ffa24bab989f892c26"
+    "version": "1.5.30",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-x64/cli_linux_x64.tar.gz",
+    "hash": "sha512:de52a594377781005cf96e28736e15f9e198abec6c473a366ada3c96072798d37a6327c8af4e6297e9bada5f3a1419c686588d85d09ac59a38335525d99dc868"
   },
   "zcode-cli": {
     "version": "4.2.0",
@@ -58,9 +58,9 @@
     "hash": "sha256-W2voib9O4e9PL9YdeYrj9AwBoiCpLjq774+k9SDs/CM="
   },
   "chatgpt": {
-    "version": "26.1209.21633",
-    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.21633_amd64.deb",
-    "hash": "sha256:6c77f91499b4c264a414bee114ab697880a8491c9629556bc29483ed2148ea8b"
+    "version": "26.1209.32027",
+    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.32027_amd64.deb",
+    "hash": "sha256:835d6e709fa6a171cb66f74c4b204c08050539dc9d73963f30cd9e1cb4f75361"
   },
   "claude-desktop": {
     "version": "19.9903.1",
@@ -68,7 +68,7 @@
     "hash": "sha256:8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3"
   },
   "codex": {
-    "version": "0.177.1",
-    "hash": "sha256:adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3"
+    "version": "0.177.3",
+    "hash": "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
   }
 }
