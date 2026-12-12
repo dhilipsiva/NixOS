@@ -155,6 +155,30 @@
                 --replace-quiet '#!/usr/bin/env sh' '#!${prev.runtimeShell}'
             '';
           });
+          nwg-displays =
+            if prev.nwg-displays.version == "0.5.0" then
+              prev.nwg-displays.overrideAttrs (old: {
+                # Fix 0.5.0's Hyprland 0.57 Lua bugs: per-output mirror/mode keys,
+                # Lua DPMS dispatcher syntax, live evaluation of monitors.lua and
+                # reload on revert.
+                postPatch = (old.postPatch or "") + ''
+                  substituteInPlace nwg_displays/tools.py \
+                    --replace-fail 'mirrors[name] if name in mirrors' 'mirrors[m["name"]] if m["name"] in mirrors' \
+                    --replace-fail 'outputs_dict[name]["modes"] = []' 'outputs_dict[m["name"]]["modes"] = []'
+                  substituteInPlace nwg_displays/settings_applier/settings_applier.py \
+                    --replace-fail 'hyprctl(f"dispatch dpms off {d['"'"'name'"'"']}")' 'hyprctl(f"dispatch hl.dsp.dpms({{ action = '"'"'disable'"'"', monitor = {json.dumps(d['"'"'name'"'"'])} }})")' \
+                    --replace-fail 'cmd = "on" if d["dpms"] else "off"' 'cmd = "enable" if d["dpms"] else "disable"' \
+                    --replace-fail 'hyprctl(f"dispatch dpms {cmd} {d['"'"'name'"'"']}")' 'hyprctl(f"dispatch hl.dsp.dpms({{ action = '"'"'{cmd}'"'"', monitor = {json.dumps(d['"'"'name'"'"'])} }})")' \
+                    --replace-fail 'hyprctl(f"dispatch dpms off {db.name}")' 'hyprctl(f"dispatch hl.dsp.dpms({{ action = '"'"'disable'"'"', monitor = {json.dumps(db.name)} }})")' \
+                    --replace-fail 'cmd = "on" if db.dpms else "off"' 'cmd = "enable" if db.dpms else "disable"' \
+                    --replace-fail 'hyprctl(f"dispatch dpms {cmd} {db.name}")' 'hyprctl(f"dispatch hl.dsp.dpms({{ action = '"'"'{cmd}'"'"', monitor = {json.dumps(db.name)} }})")' \
+                    --replace-fail 'hyprctl("reload")' 'hyprctl("reload"); hyprctl(f"eval local f = loadfile({json.dumps(os.path.expanduser(outputs_path_lua))}); if f then f() end")'
+                  substituteInPlace nwg_displays/main.py \
+                    --replace-fail $'            if backup[1]:\n                save_list_to_text_file(backup[1], lua_path)' $'            save_list_to_text_file(backup[1], lua_path)\n            hyprctl("reload"); hyprctl(f"eval local f = loadfile({json.dumps(os.path.expanduser(lua_path))}); if f then f() end")'
+                '';
+              })
+            else
+              prev.nwg-displays;
           inherit (apps)
             zed-editor
             fish
@@ -307,6 +331,7 @@
         zcode-cli = desktop.pkgs.zcode-cli;
         chatgpt = desktop.pkgs.chatgpt;
         claude-desktop = desktop.pkgs.claude-desktop;
+        nwg-displays = desktop.pkgs.nwg-displays;
         lucy = desktop.config.home-manager.users.dhilipsiva.repo.lucy.package;
         lucy-backup = pkgs.callPackage ./pkgs/lucy-backup.nix { };
         nixosctl = pkgs.callPackage ./pkgs/nixosctl.nix { };

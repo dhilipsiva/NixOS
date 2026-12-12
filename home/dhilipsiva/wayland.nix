@@ -46,6 +46,17 @@ in
     portalPackage = null;
     systemd.enable = false;
     configType = "lua";
+    # Load local nwg-displays overrides when present while keeping each host's
+    # declarative settings.monitor rules as the default.
+    extraConfig = ''
+      local config_home = os.getenv("XDG_CONFIG_HOME") or ((os.getenv("HOME") or "") .. "/.config")
+      for _, name in ipairs({ "monitors.lua", "workspaces.lua" }) do
+        local chunk = loadfile(config_home .. "/hypr/" .. name)
+        if chunk then
+          chunk()
+        end
+      end
+    '';
     settings = {
       monitor = [
         {

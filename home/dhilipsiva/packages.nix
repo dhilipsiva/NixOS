@@ -71,6 +71,7 @@
     firefox
     google-chrome
     kdePackages.dolphin
+    nwg-displays
     slack
     discord
     vlc
