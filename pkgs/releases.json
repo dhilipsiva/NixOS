@@ -58,9 +58,9 @@
     "hash": "sha256-W2voib9O4e9PL9YdeYrj9AwBoiCpLjq774+k9SDs/CM="
   },
   "chatgpt": {
-    "version": "26.1209.32027",
-    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.32027_amd64.deb",
-    "hash": "sha256:835d6e709fa6a171cb66f74c4b204c08050539dc9d73963f30cd9e1cb4f75361"
+    "version": "26.1209.41427",
+    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.41427_amd64.deb",
+    "hash": "sha256:f5b16493f6d9e5c5553ef8896b33df0e26f8101162660b7598280be5c9f82950"
   },
   "claude-desktop": {
     "version": "19.9903.1",
@@ -68,7 +68,7 @@
     "hash": "sha256:8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3"
   },
   "codex": {
-    "version": "0.177.3",
-    "hash": "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
+    "version": "0.177.4",
+    "hash": "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
   }
 }

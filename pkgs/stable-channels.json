@@ -13,7 +13,7 @@
   },
   "chatgpt": {
     "source": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages.gz",
-    "version": "26.1209.32027"
+    "version": "26.1209.41427"
   },
   "claude-code": {
     "source": "https://downloads.claude.ai/claude-code-releases/stable",
@@ -25,7 +25,7 @@
   },
   "codex": {
     "source": "https://api.github.com/repos/openai/codex/releases/latest",
-    "version": "0.177.3"
+    "version": "0.177.4"
   },
   "fish": {
     "source": "https://api.github.com/repos/fish-shell/fish-shell/releases/latest",
