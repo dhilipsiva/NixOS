@@ -5,7 +5,7 @@
   },
   "antigravity-cli": {
     "source": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json",
-    "version": "1.5.30"
+    "version": "1.5.31"
   },
   "atuin": {
     "source": "https://api.github.com/repos/atuinsh/atuin/releases/latest",
@@ -13,11 +13,11 @@
   },
   "chatgpt": {
     "source": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages.gz",
-    "version": "26.1209.41427"
+    "version": "26.1212.32238"
   },
   "claude-code": {
     "source": "https://downloads.claude.ai/claude-code-releases/stable",
-    "version": "2.1.332"
+    "version": "2.1.345"
   },
   "claude-desktop": {
     "source": "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages",
@@ -121,7 +121,7 @@
   },
   "zcode-cli": {
     "source": "https://zcode.z.ai/en/docs/install",
-    "version": "4.2.0"
+    "version": "4.2.1"
   },
   "zed-editor": {
     "source": "https://api.github.com/repos/zed-industries/zed/releases/latest",

@@ -38,16 +38,16 @@
     "hash": "sha256:8a237a208e312063189f97240c7f706382c6e5044ea5d30a0fc1c0ffe7df2d06"
   },
   "antigravity-cli": {
-    "version": "1.5.30",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-x64/cli_linux_x64.tar.gz",
-    "hash": "sha512:de52a594377781005cf96e28736e15f9e198abec6c473a366ada3c96072798d37a6327c8af4e6297e9bada5f3a1419c686588d85d09ac59a38335525d99dc868"
+    "version": "1.5.31",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-x64/cli_linux_x64.tar.gz",
+    "hash": "sha512:b9ac5518d117a83a2e785a9d8e82f923a3b90fc2babf412fce90d374d82627a1b40e3b54896420e70b2cb2ecbdd92ba83f14b1400ca543d377da1ade3437bb9b"
   },
   "zcode-cli": {
-    "version": "4.2.0",
-    "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/zcode-server-linux-x64.tar.gz",
-    "hash": "sha256:c7fc93608985c22f552bc4abd5841c63766bb7e1d68778c78542274e92144398",
-    "resourcesUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-x64/ZCode-4.2.0-linux-x64.AppImage",
-    "resourcesHash": "sha256-Nq1WP0WXVcBp3xecq84oxRxQjrPBAJTIPJzEraaJfUw="
+    "version": "4.2.1",
+    "url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/zcode-server-linux-x64.tar.gz",
+    "hash": "sha256:90677883f1b053924541d9fde6ccb9d544f11b8a5f07b8c7570d232a10ba2eb2",
+    "resourcesUrl": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-x64/ZCode-4.2.1-linux-x64.AppImage",
+    "resourcesHash": "sha256-Ma4v5lm9LbTze2dUZbNZP4VAd2EyhNnwIsCYwUbWks0="
   },
   "obs-studio": {
     "version": "33.0.3",
@@ -58,9 +58,9 @@
     "hash": "sha256-W2voib9O4e9PL9YdeYrj9AwBoiCpLjq774+k9SDs/CM="
   },
   "chatgpt": {
-    "version": "26.1209.41427",
-    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.41427_amd64.deb",
-    "hash": "sha256:f5b16493f6d9e5c5553ef8896b33df0e26f8101162660b7598280be5c9f82950"
+    "version": "26.1212.32238",
+    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_amd64.deb",
+    "hash": "sha256:890df54dcb3858906bd39d70e15df2af31b75ec0f0d913cedc350cb4f4f8d3eb"
   },
   "claude-desktop": {
     "version": "19.9903.1",
