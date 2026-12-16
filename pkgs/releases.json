@@ -16,12 +16,12 @@
     "hash": "sha256-VmYvmqQQ4Ed5d7IdzaX4GITl4Ag8kV5yWdL0zN5Psag="
   },
   "slack": {
-    "version": "4.53.292",
-    "hash": "sha256-xjFqfRXrwXUnoof4iqJ77YmGmxXzLFq+YQR1wTTJEP0="
+    "version": "4.53.304",
+    "hash": "sha256-WkVKmaSPBivFSSah4DFrWYSEbbQ6C7PEGNRCfFv20wk="
   },
   "uv": {
-    "version": "0.13.15",
-    "hash": "sha256:9312d81a64fc84137f4dadcd7159dbe5d646abb5d1d409a7f3c5a3ba2f6eed3b"
+    "version": "0.13.16",
+    "hash": "sha256:c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121"
   },
   "linux": {
     "version": "7.3.9",
@@ -38,9 +38,9 @@
     "hash": "sha256:8a237a208e312063189f97240c7f706382c6e5044ea5d30a0fc1c0ffe7df2d06"
   },
   "antigravity-cli": {
-    "version": "1.5.31",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-x64/cli_linux_x64.tar.gz",
-    "hash": "sha512:b9ac5518d117a83a2e785a9d8e82f923a3b90fc2babf412fce90d374d82627a1b40e3b54896420e70b2cb2ecbdd92ba83f14b1400ca543d377da1ade3437bb9b"
+    "version": "1.5.32",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/linux-x64/cli_linux_x64.tar.gz",
+    "hash": "sha512:f6ad9a71eaedf44327e9923336b5997566d2c42a960871b7dc900b38fd6a8087b37f5d2a69d155ef885292c76de655cd70d0c4c29c9e0f5592bb7f6895125545"
   },
   "zcode-cli": {
     "version": "4.2.1",
@@ -58,17 +58,17 @@
     "hash": "sha256-W2voib9O4e9PL9YdeYrj9AwBoiCpLjq774+k9SDs/CM="
   },
   "chatgpt": {
-    "version": "26.1212.32238",
-    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_amd64.deb",
-    "hash": "sha256:890df54dcb3858906bd39d70e15df2af31b75ec0f0d913cedc350cb4f4f8d3eb"
+    "version": "26.1212.42035",
+    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.42035_amd64.deb",
+    "hash": "sha256:fd244a5d0ca4da1b451b78ef310871e44960d15e5c05b4ba12a6adfc081c964f"
   },
   "claude-desktop": {
-    "version": "19.9903.1",
-    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.1_amd64.deb",
-    "hash": "sha256:8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3"
+    "version": "19.28495.1",
+    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.28495.1_amd64.deb",
+    "hash": "sha256:ee0369ee509df6869a6181ea3cf25d0815a8fb802899ab5951b262e468f5b011"
   },
   "codex": {
-    "version": "0.177.4",
-    "hash": "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+    "version": "0.178.0",
+    "hash": "sha256:493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
   }
 }

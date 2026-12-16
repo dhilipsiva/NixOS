@@ -5,7 +5,7 @@
   },
   "antigravity-cli": {
     "source": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json",
-    "version": "1.5.31"
+    "version": "1.5.32"
   },
   "atuin": {
     "source": "https://api.github.com/repos/atuinsh/atuin/releases/latest",
@@ -13,7 +13,7 @@
   },
   "chatgpt": {
     "source": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages.gz",
-    "version": "26.1212.32238"
+    "version": "26.1212.42035"
   },
   "claude-code": {
     "source": "https://downloads.claude.ai/claude-code-releases/stable",
@@ -21,11 +21,11 @@
   },
   "claude-desktop": {
     "source": "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages",
-    "version": "19.9903.1"
+    "version": "19.28495.1"
   },
   "codex": {
     "source": "https://api.github.com/repos/openai/codex/releases/latest",
-    "version": "0.177.4"
+    "version": "0.178.0"
   },
   "fish": {
     "source": "https://api.github.com/repos/fish-shell/fish-shell/releases/latest",
@@ -37,7 +37,7 @@
   },
   "google-chrome": {
     "source": "https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-amd64/Packages.gz",
-    "version": "159.0.8154.58"
+    "version": "159.0.8154.107"
   },
   "helix": {
     "source": "https://api.github.com/repos/helix-editor/helix/releases/latest",
@@ -105,7 +105,7 @@
   },
   "slack": {
     "source": "https://slack.com/downloads/instructions/linux",
-    "version": "4.53.292"
+    "version": "4.53.304"
   },
   "tuigreet": {
     "source": "https://api.github.com/repos/apognu/tuigreet/releases/latest",
@@ -113,7 +113,7 @@
   },
   "uv": {
     "source": "https://api.github.com/repos/astral-sh/uv/releases/latest",
-    "version": "0.13.15"
+    "version": "0.13.16"
   },
   "uwsm": {
     "source": "https://api.github.com/repos/Vladimir-csp/uwsm/tags?per_page=100",
