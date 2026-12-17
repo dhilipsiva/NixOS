@@ -36,6 +36,7 @@
     # Toolchains and build tools
     python-latest
     nodejs_latest
+    wrangler
     rust-toolchain
     uv
     gnumake
