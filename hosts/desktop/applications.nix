@@ -7,6 +7,13 @@ in
   programs.gamemode.enable = true;
   users.users.dhilipsiva.extraGroups = [ "gamemode" ];
   repo.maintenance.flatpakApps = [ "org.vinegarhq.Sober" ];
+  # rivals-assist reads /dev/input/event* passively for its engage toggle and
+  # drives the pointer through /dev/uinput; uaccess keeps both available to
+  # the logged-in seat user without a permanent group membership.
+  services.udev.extraRules = ''
+    KERNEL=="event*", TAG+="uaccess"
+    KERNEL=="uinput", TAG+="uaccess"
+  '';
 
   home-manager.users.dhilipsiva = { lib, ... }: {
     # The same desktop ID replaces the exported launcher without a duplicate.
