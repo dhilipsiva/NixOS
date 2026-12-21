@@ -9,11 +9,25 @@ in
   repo.maintenance.flatpakApps = [ "org.vinegarhq.Sober" ];
   # rivals-assist reads /dev/input/event* passively for its engage toggle and
   # drives the pointer through /dev/uinput; uaccess keeps both available to
-  # the logged-in seat user without a permanent group membership.
-  services.udev.extraRules = ''
-    KERNEL=="event*", TAG+="uaccess"
-    KERNEL=="uinput", TAG+="uaccess"
-  '';
+  # the logged-in seat user without permanent group membership.
+  #
+  # The file must sort BEFORE upstream 71-seat.rules: that file copies an
+  # already-present uaccess tag onto the seat tag
+  # ("TAG==\"uaccess\", SUBSYSTEM!=\"sound\", TAG+=\"seat\""), and logind only
+  # grants ACLs to devices carrying both. Services.udev.extraRules compiles
+  # into 99-local.rules, which runs after 71-seat and therefore never gains
+  # the seat tag; shipping 60-rivals-assist.rules through .packages orders it
+  # correctly (observed live on generation 26.11.20261215.1a16474).
+  services.udev.packages = [
+    (pkgs.runCommand "rivals-assist-udev" { } ''
+      mkdir -p $out/etc/udev/rules.d $out/lib/udev/rules.d
+      printf '%s\n' \
+        'KERNEL=="event*", TAG+="uaccess"' \
+        'KERNEL=="uinput", TAG+="uaccess"' \
+        | tee $out/etc/udev/rules.d/60-rivals-assist.rules \
+        > $out/lib/udev/rules.d/60-rivals-assist.rules
+    '')
+  ];
 
   home-manager.users.dhilipsiva = { lib, ... }: {
     # The same desktop ID replaces the exported launcher without a duplicate.
