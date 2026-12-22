@@ -740,14 +740,23 @@
         # Every host's generated Lua configuration must parse with its Hyprland.
         hyprland-config =
           let
+            # Check the compositor's runtime dependencies. The standalone
+            # libinput tools come from a different Nixpkgs tree.
+            thinkpadHyprland = pkgs.closureInfo {
+              rootPaths = [ self.nixosConfigurations.thinkpad.config.programs.hyprland.package ];
+            };
             verify = lib.mapAttrsToList (
               _: host:
-              "${host.pkgs.hyprland}/bin/Hyprland --verify-config -c ${
+              "${host.config.programs.hyprland.package}/bin/Hyprland --verify-config -c ${
                 host.config.home-manager.users.dhilipsiva.xdg.configFile."hypr/hyprland.lua".source
               }"
             ) self.nixosConfigurations;
           in
           desktop.pkgs.runCommand "hyprland-config-check" { } ''
+            if grep -q -- '-libinput-1\.33\.0$' ${thinkpadHyprland}/store-paths; then
+              echo "libinput 1.33.0 aborts ThinkPad Hyprland on hovering taps. Use 1.33.1 or newer." >&2
+              exit 1
+            fi
             export XDG_RUNTIME_DIR="$TMPDIR/runtime"
             export XDG_CACHE_HOME="$TMPDIR/cache"
             mkdir -m 700 -p "$XDG_RUNTIME_DIR" "$XDG_CACHE_HOME"

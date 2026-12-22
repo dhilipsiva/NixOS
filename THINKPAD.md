@@ -74,6 +74,14 @@ enablement and the model.
 
 ### Roblox and OBS
 
+During Roblox play, Hyprland could enter Safe Mode when the Synaptics pad
+reported a hovering finger. The journal showed an assertion in
+`tp_tap_handle_state`. [libinput 1.33.1](https://gitlab.freedesktop.org/libinput/libinput/-/releases/1.33.1)
+fixes the finger count and keeps tap-to-click available. The `hyprland-config`
+check rejects 1.33.0 in the ThinkPad compositor's runtime dependencies.
+After boot, test tapping while alternating between the keyboard and touchpad
+in Sober and check `journalctl --user -b -g tp_tap_handle_state` for fresh failures.
+
 - Preserve the existing **user** Flatpak `org.vinegarhq.Sober`, its stable
   installation, account data, overrides, launcher and Roblox URL handling.
   Native Vinegar is also retained; it is not the installed Roblox Player.
