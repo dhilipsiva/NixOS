@@ -1,15 +1,15 @@
 {
   "atuin": {
-    "version": "18.28.0",
-    "hash": "sha256:f497f5c9af88c45f2015683330d292939ede572283f86b11bf97102d221e0119"
+    "version": "18.29.0",
+    "hash": "sha256:69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
   },
   "herdr": {
     "version": "0.9.5",
     "hash": "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
   },
   "ollama": {
-    "version": "0.40.22",
-    "hash": "sha256:6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2"
+    "version": "0.40.25",
+    "hash": "sha256:48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99"
   },
   "python": {
     "version": "3.15.3",
@@ -20,12 +20,12 @@
     "hash": "sha256-WkVKmaSPBivFSSah4DFrWYSEbbQ6C7PEGNRCfFv20wk="
   },
   "uv": {
-    "version": "0.13.16",
-    "hash": "sha256:c8fea3319e17287db480499fc84d24047001f5d556415e119101efefa16b1121"
+    "version": "0.14.0",
+    "hash": "sha256:faea6f7a44be208b108a0356a889cad02491e558920276c8622cf8c9d2caca08"
   },
   "linux": {
-    "version": "7.3.9",
-    "hash": "sha256:0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae"
+    "version": "7.3.10",
+    "hash": "sha256:42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1"
   },
   "intel-npu-compiler": {
     "version": "1.39.1",
@@ -38,9 +38,9 @@
     "hash": "sha256:8a237a208e312063189f97240c7f706382c6e5044ea5d30a0fc1c0ffe7df2d06"
   },
   "antigravity-cli": {
-    "version": "1.5.32",
-    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/linux-x64/cli_linux_x64.tar.gz",
-    "hash": "sha512:f6ad9a71eaedf44327e9923336b5997566d2c42a960871b7dc900b38fd6a8087b37f5d2a69d155ef885292c76de655cd70d0c4c29c9e0f5592bb7f6895125545"
+    "version": "1.6.1",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64/cli_linux_x64.tar.gz",
+    "hash": "sha512:30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0"
   },
   "zcode-cli": {
     "version": "4.2.1",
@@ -58,17 +58,17 @@
     "hash": "sha256-W2voib9O4e9PL9YdeYrj9AwBoiCpLjq774+k9SDs/CM="
   },
   "chatgpt": {
-    "version": "26.1212.42035",
-    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.42035_amd64.deb",
-    "hash": "sha256:fd244a5d0ca4da1b451b78ef310871e44960d15e5c05b4ba12a6adfc081c964f"
+    "version": "26.1215.61830",
+    "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.61830_amd64.deb",
+    "hash": "sha256:0edff850da88f41c8d493f2dd75d4db0c87f967cb7a2a2c52f1b575ff1ecfafc"
   },
   "claude-desktop": {
-    "version": "19.28495.1",
-    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.28495.1_amd64.deb",
-    "hash": "sha256:ee0369ee509df6869a6181ea3cf25d0815a8fb802899ab5951b262e468f5b011"
+    "version": "19.39161.7",
+    "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.39161.7_amd64.deb",
+    "hash": "sha256:e16e367db914e2976f631c686d8faeb0572fc1f78382d10f33526883730c6dba"
   },
   "codex": {
-    "version": "0.178.0",
-    "hash": "sha256:493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
+    "version": "0.179.0",
+    "hash": "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
   }
 }
