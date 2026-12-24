@@ -313,6 +313,18 @@
           specialArgs = { inherit inputs; };
           modules = hostModules hostModule;
         };
+
+      # The blank-disk trial is never a deployment target or desktop boot entry.
+      trialModules = [
+        ./hyperv/guest.nix
+        {
+          nixpkgs.overlays = [
+            inputs.rust-overlay.overlays.default
+            appsOverlay
+          ];
+        }
+      ];
+      trial = lib.nixosSystem { modules = trialModules ++ [ ./hyperv/trial.nix ]; };
     in
     {
       nixosConfigurations = {
@@ -327,6 +339,8 @@
       homeModules.default = import ./home/dhilipsiva;
 
       packages.${system} = {
+        hyperv-trial = trial.config.system.build.toplevel;
+        hyperv-trial-test = import ./tests/hyperv-trial.nix { inherit pkgs trialModules; };
         antigravity-cli = desktop.pkgs.antigravity-cli;
         zcode-cli = desktop.pkgs.zcode-cli;
         chatgpt = desktop.pkgs.chatgpt;
@@ -411,6 +425,10 @@
         };
 
       checks.${system} = {
+        hyperv-trial = import ./tests/hyperv-policies.nix {
+          inherit pkgs;
+          inherit (trial) config;
+        };
         ai-desktop-apps = import ./tests/ai-desktop-apps.nix {
           inherit lib;
           pkgs = desktop.pkgs;
