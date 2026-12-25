@@ -7,7 +7,10 @@
 { lib, modulesPath, ... }:
 
 {
-  imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
+  imports = [
+    (modulesPath + "/installer/scan/not-detected.nix")
+    ./filesystems.nix
+  ];
 
   boot.initrd.availableKernelModules = [
     "nvme"
@@ -22,24 +25,6 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
-
-  # Existing unencrypted ext4 root and 1 GiB FAT32 ESP. UUIDs remain stable if
-  # the kernel changes NVMe enumeration order. This configuration does not format.
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/664a9ddf-4ff2-47f8-90b5-65d449dfbca7";
-    fsType = "ext4";
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/85B9-1188";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
-
-  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

@@ -314,8 +314,9 @@
           modules = hostModules hostModule;
         };
 
-      # The blank-disk trial is never a deployment target or desktop boot entry.
-      trialModules = [
+      # Only the headless workload is shared. No native desktop module is
+      # inherited by the Hyper-V specialisation.
+      guestModules = [
         ./hyperv/guest.nix
         {
           nixpkgs.overlays = [
@@ -324,11 +325,27 @@
           ];
         }
       ];
+      trialModules = guestModules ++ [ ./hyperv/trial-notice.nix ];
       trial = lib.nixosSystem { modules = trialModules ++ [ ./hyperv/trial.nix ]; };
+      sharedModules = guestModules ++ [ ./hyperv/shared-session.nix ];
     in
     {
       nixosConfigurations = {
-        desktop = mkHost ./hosts/desktop;
+        desktop = mkHost {
+          imports = [
+            ./hosts/desktop
+            (import ./hyperv/boot-guard.nix { guest = false; })
+          ];
+          specialisation.hyperv = {
+            inheritParentConfig = false;
+            configuration.imports = sharedModules ++ [
+              ./hyperv/shared-boot.nix
+              ./hosts/desktop/filesystems.nix
+              inputs.sops-nix.nixosModules.sops
+              ./modules/nixos/sops.nix
+            ];
+          };
+        };
         thinkpad = mkHost ./hosts/thinkpad;
         yoga = mkHost ./hosts/yoga;
       };
@@ -341,6 +358,12 @@
       packages.${system} = {
         hyperv-trial = trial.config.system.build.toplevel;
         hyperv-trial-test = import ./tests/hyperv-trial.nix { inherit pkgs trialModules; };
+        hyperv-guard-test = import ./tests/hyperv-guard.nix { inherit pkgs; };
+        hyperv-shared-test = import ./tests/hyperv-trial.nix {
+          inherit pkgs;
+          trialModules = sharedModules;
+          shared = true;
+        };
         antigravity-cli = desktop.pkgs.antigravity-cli;
         zcode-cli = desktop.pkgs.zcode-cli;
         chatgpt = desktop.pkgs.chatgpt;
@@ -428,6 +451,10 @@
         hyperv-trial = import ./tests/hyperv-policies.nix {
           inherit pkgs;
           inherit (trial) config;
+        };
+        hyperv-shared = import ./tests/hyperv-shared.nix {
+          inherit pkgs;
+          native = desktop.config;
         };
         ai-desktop-apps = import ./tests/ai-desktop-apps.nix {
           inherit lib;

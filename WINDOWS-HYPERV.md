@@ -3,6 +3,9 @@
 **Ready for the trial?** Continue to the [Phase B Windows handoff](hyperv/README.md)
 after the owner accepts the game results. The trial uses a new VHDX only.
 
+After a successful trial and a separate decision to share the installed SSD,
+use the [Phase C Windows handoff](hyperv/SHARED.md).
+
 Find out whether your games still work well with Hyper-V enabled
 and **no VM running**. This is the Windows Pro side of the Ryzen 9 9950X3D
 desktop. Allow time for a Windows restart and at least five benchmark runs

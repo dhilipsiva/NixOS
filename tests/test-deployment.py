@@ -109,6 +109,27 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(Error, 'Insufficient ESP'):
                 deployment.verify_esp_space(str(self.system), str(self.system), self.esp)
 
+    def test_matching_guest_generation_and_extra_esp_space(self):
+        child = dict(self.boot, init='/guest/init')
+        spec = {'org.nixos.bootspec.v1': self.boot, 'org.nixos.specialisation.v1': {
+            'hyperv': {'org.nixos.bootspec.v1': child}}}
+        (self.system / 'boot.json').write_text(json.dumps(spec))
+        native = self.esp / 'nixos-generation-57-ABC.efi'
+        guest = self.esp / 'nixos-generation-56-specialisation-hyperv-DEF.efi'
+        native.write_bytes(('init=' + self.boot['init']).encode())
+        guest.write_bytes(b'init=/guest/init')
+        with self.assertRaisesRegex(Error, 'matching signed'):
+            deployment.verify_specialisation_entries(self.system, [native, guest])
+        guest = guest.rename(self.esp / 'nixos-generation-57-specialisation-hyperv-DEF.efi')
+        deployment.verify_specialisation_entries(self.system, [native, guest])
+        guest.write_bytes(b'init=/old/init')
+        with self.assertRaisesRegex(Error, 'matching signed'):
+            deployment.verify_specialisation_entries(self.system, [native, guest])
+        free = 32 * 1024 * 1024 + 2 * (len('kernel') + len('initrd'))
+        with patch.object(deployment.shutil, 'disk_usage', return_value=SimpleNamespace(free=free)):
+            with self.assertRaisesRegex(Error, 'Insufficient ESP'):
+                deployment.verify_esp_space(self.system, self.system, self.esp)
+
 
 class CredentialTests(unittest.TestCase):
     def test_copied_host_identity_is_rejected(self):

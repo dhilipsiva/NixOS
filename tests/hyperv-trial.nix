@@ -1,8 +1,12 @@
 # On demand. Real SSH login, Zellij server, cgroups and rootless Docker,
 # without Windows, network access or a private key from any installed machine.
-{ pkgs, trialModules }:
+{
+  pkgs,
+  trialModules,
+  shared ? false,
+}:
 pkgs.testers.runNixOSTest {
-  name = "hyperv-trial";
+  name = if shared then "hyperv-shared-session" else "hyperv-trial";
   node.pkgsReadOnly = false;
   nodes.machine = { pkgs, ... }: {
     imports = trialModules;
@@ -28,11 +32,27 @@ pkgs.testers.runNixOSTest {
     machine.succeed("awk '{print \"127.0.0.1 \" $1 \" \" $2}' /etc/ssh/ssh_host_ed25519_key.pub > /tmp/hosts")
     ssh = "timeout 45 ssh -n -i /tmp/client -o UserKnownHostsFile=/tmp/hosts -o StrictHostKeyChecking=yes -o BatchMode=yes "
     machine.fail(ssh + "root@127.0.0.1 true")
+    shared = ${if shared then "True" else "False"}
+    if shared:
+        machine.succeed("mkdir -p /home/dhilipsiva/.config/systemd/user /home/dhilipsiva/.local/libexec")
+        machine.succeed("chown dhilipsiva:users /home/dhilipsiva/.local /home/dhilipsiva/.config")
+        machine.succeed("echo native > /home/dhilipsiva/.config/systemd/user/lucy-backup.timer")
+        machine.succeed("echo 'exit 1' > /home/dhilipsiva/.local/libexec/nibli-lucy && chmod +x /home/dhilipsiva/.local/libexec/nibli-lucy")
+        machine.fail(ssh + "dhilipsiva@127.0.0.1 true")
+        machine.succeed("install -m600 -o dhilipsiva -g users /tmp/client.pub /home/dhilipsiva/.ssh/nixos-hyperv.pub")
 
     def guest(cmd: str) -> str:
         return machine.succeed(ssh + "dhilipsiva@127.0.0.1 " + shlex.quote(cmd))
 
-    guest("test \"$NIXOS_HYPERV_TRIAL\" = 1 && codex --version && claude --version")
+    if shared:
+        guest("test \"$NIXOS_HYPERV_SHARED\" = 1 && test ! -e ~/.config/systemd/user/lucy-backup.timer && ~/.local/libexec/nibli-lucy")
+        guest("systemd-run --user --wait --pipe /home/dhilipsiva/.local/libexec/nibli-lucy")
+        guest("systemctl --user show lucy-backup.timer -p LoadState --value | grep -x not-found")
+        machine.succeed("grep 'exit 1' /home/dhilipsiva/.local/libexec/nibli-lucy")
+        machine.succeed("grep native /home/dhilipsiva/.config/systemd/user/lucy-backup.timer")
+    else:
+        guest("test \"$NIXOS_HYPERV_TRIAL\" = 1")
+    guest("codex --version && claude --version")
     for session in ["agents", "builds"]:
         guest(f"TERM=xterm-256color zellij attach -b {session} -- agent-run /etc/test-worker {session} </dev/null >{session}.log 2>&1")
         machine.wait_for_file(f"/home/dhilipsiva/{session}.scope", timeout=timedelta(seconds=20))

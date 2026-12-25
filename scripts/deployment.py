@@ -391,7 +391,28 @@ def recovery_entry(recovery, esp=Path('/boot'), certificate=DB_CERT,
         'sort-key nixos-recovery\nefi /EFI/nixos-recovery/pre-migration.efi\n')
 
 
-def verify_signed_entries():
+def verify_specialisation_entries(system, entries):
+    # Lanzaboote embeds the exact init path in the signed stub's .cmdline.
+    # An older signed guest entry is no substitute for this generation.
+    spec = json.loads((Path(system) / 'boot.json').read_text())
+    child = spec.get('org.nixos.specialisation.v1', {}).get('hyperv')
+    if not child:
+        return
+    expected = {kind: ('init=' + value['org.nixos.bootspec.v1']['init']).encode()
+                for kind, value in [('native', spec), ('hyperv', child)]}
+    found = {}
+    for entry in entries:
+        match = re.fullmatch(r'nixos-generation-(\d+)-(specialisation-hyperv-)?[^-]+\.efi', entry.name)
+        if not match:
+            continue
+        kind = 'hyperv' if match[2] else 'native'
+        if expected[kind] in entry.read_bytes():
+            found.setdefault(int(match[1]), set()).add(kind)
+    if not any(pair == set(expected) for pair in found.values()):
+        raise Error('Missing matching signed native and Hyper-V boot entries.')
+
+
+def verify_signed_entries(system):
     entries = list(Path('/boot/EFI/Linux').glob('nixos-*.efi'))
     if not entries:
         raise Error('Expected a signed new generation on the Linux ESP.')
@@ -399,6 +420,7 @@ def verify_signed_entries():
                             Path('/boot/EFI/BOOT/BOOTX64.EFI'),
                             Path('/boot/EFI/nixos-recovery/pre-migration.efi')]:
         run(['sbverify', '--cert', DB_CERT, path], capture=True)
+    verify_specialisation_entries(system, entries)
 
 
 def file_digest(path):
@@ -455,7 +477,7 @@ def verify_systemd_entries(system, recovery, esp=Path('/boot')):
 
 def verify_boot_entries(cfg, system, recovery):
     if boot_mode(cfg) == 'lanzaboote':
-        verify_signed_entries()
+        verify_signed_entries(system)
     else:
         verify_systemd_entries(system, recovery)
 
@@ -466,8 +488,11 @@ def verify_esp_space(system, recovery, esp=Path('/boot')):
     if not (esp / 'loader/entries/nixos-protected-recovery.conf').exists():
         systems.append(recovery)
     for candidate in systems:
-        boot = json.loads((Path(candidate) / 'boot.json').read_text())['org.nixos.bootspec.v1']
-        required += sum(Path(boot[name]).stat().st_size for name in ['kernel', 'initrd'])
+        spec = json.loads((Path(candidate) / 'boot.json').read_text())
+        children = spec.get('org.nixos.specialisation.v1', {}) if candidate == system else {}
+        for value in [spec, *children.values()]:
+            boot = value['org.nixos.bootspec.v1']
+            required += sum(Path(boot[name]).stat().st_size for name in ['kernel', 'initrd'])
     if shutil.disk_usage(esp).free < required:
         raise Error('Insufficient ESP space for the new generation and protected recovery; nothing was staged.')
 

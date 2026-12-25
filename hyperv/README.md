@@ -273,8 +273,9 @@ processes themselves must be started again.
 UPS status, Default Switch and SSH results, agent logins, logout survival,
 Docker, builds, shutdown time and restart results privately. Omit credentials.
 Keep the VHDX until you have logged out of cloud accounts or revoked trial
-sessions and saved anything worth keeping. A separate owner decision, tested
-restore and physical disk safety checks are still required.
+sessions and saved anything worth keeping. Only after a separate owner
+decision, follow the [Phase C shared SSD guide](SHARED.md). A tested restore
+is strongly recommended. The VHDX does not back up the installed system.
 
 ### Maintainer checks on native NixOS
 

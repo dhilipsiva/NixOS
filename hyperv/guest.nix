@@ -1,4 +1,4 @@
-# A headless workload for the disposable Hyper-V trial and its QEMU test.
+# Shared workload for the trial, the desktop guest and their QEMU tests.
 { lib, pkgs, ... }:
 let
   user = "dhilipsiva";
@@ -82,7 +82,6 @@ in
           ];
     }
   ];
-  # The ISO installer writes only the Windows public key into the new home.
   services.openssh = {
     enable = true;
     hostKeys = [
@@ -125,14 +124,7 @@ in
     serviceConfig.TimeoutStopSec = "30s";
   };
   programs.nix-ld.enable = true;
-  environment.variables.NIXOS_HYPERV_TRIAL = "1";
-  environment.etc."hyperv-trial".text = ''
-    Disposable NixOS guest. Work locally. No publishing, pushing, host deployment,
-    full flake checks (KVM), Lucy, GPU or Ollama. Use targeted non-VM tests.
-    Start a separate agent-run COMMAND in each Zellij pane.
-  '';
-  users.motd = "Disposable Hyper-V guest. Read /etc/hyperv-trial. Use zellij attach -c agents.";
-  services.getty.helpLine = "Trial IPv4: \\4";
+  services.getty.helpLine = "Guest IPv4: \\4";
   environment.systemPackages = with pkgs; [
     scope
     cpuCommand

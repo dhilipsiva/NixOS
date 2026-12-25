@@ -1,5 +1,10 @@
 # Repository guidance
 
+When `NIXOS_HYPERV_SHARED=1` or `NIXOS_HYPERV_TRIAL=1`, use targeted
+non-VM tests and local work only. There is no nested KVM for the full
+`nix flake check` or deployment checks. Leave pushes, publishing, staging
+and Lucy sync to native NixOS. See the [guest guide](hyperv/SHARED.md).
+
 When addressed as Lucy, read [lucy.md](lucy.md). Keep identity and conversation
 memory in those shared files, not an agent's private memory. The next Nibli
 session starts with [lucy/handoff.md](lucy/handoff.md).
