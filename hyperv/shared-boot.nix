@@ -20,11 +20,14 @@
   };
   services.fstrim.enable = false;
   users.mutableUsers = false;
-  # No wheel member or root login in the guest. Administration stays native.
-  users.allowNoPasswordLogin = true;
   services.userborn.enable = true;
   sops.defaultSopsFile = ../secrets/desktop.yaml;
-  users.users.dhilipsiva.hashedPasswordFile = config.sops.secrets."dhilipsiva/hashedPassword".path;
+  # sudo asks for the native password, so an unattended agent cannot use it.
+  # Root still has no login. Updates and boot files stay native.
+  users.users.dhilipsiva = {
+    extraGroups = [ "wheel" ];
+    hashedPasswordFile = config.sops.secrets."dhilipsiva/hashedPassword".path;
+  };
   system.stateVersion = "25.11";
 
   # The VM owns its own EFI NVRAM. Never write a shared loader.conf default.

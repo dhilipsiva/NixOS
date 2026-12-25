@@ -1,7 +1,10 @@
 { pkgs, native }:
 let
+  inherit (pkgs) lib;
   entry = native.specialisation.hyperv;
   vm = entry.configuration;
+  owner = vm.users.users.dhilipsiva;
+  programs = map lib.getName owner.packages;
   guard = cfg: cfg.boot.initrd.systemd.services.check-hyperv-platform;
   sortKey = cfg: cfg.boot.bootspec.extensions."org.nix-community.lanzaboote".sort_key;
 in
@@ -25,6 +28,17 @@ assert vm.users.users.dhilipsiva.uid == native.users.users.dhilipsiva.uid;
 assert vm.services.openssh.authorizedKeysFiles == [ "%h/.ssh/nixos-hyperv.pub" ];
 assert vm.services.openssh.settings.PermitRootLogin == "no";
 assert vm.services.openssh.settings.AuthenticationMethods == "publickey";
+# Administration takes the native password.
+assert owner.extraGroups == [ "wheel" ] && vm.security.sudo.wheelNeedsPassword;
+assert owner.hashedPasswordFile != null && !vm.users.allowNoPasswordLogin;
+# The native shell and programs, without Lucy.
+assert lib.getName owner.shell == lib.getName native.users.users.dhilipsiva.shell;
+assert lib.all (name: builtins.elem name programs) [
+  "atuin"
+  "difftastic"
+  "zoxide"
+];
+assert !(lib.any (lib.hasInfix "lucy") programs);
 assert vm.networking.firewall.allowedTCPPorts == [ 22 ];
 assert vm.virtualisation.docker.rootless.enable && !vm.virtualisation.docker.enable;
 assert vm.services.logind.settings.Login.UserStopDelaySec == "infinity";

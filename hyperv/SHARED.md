@@ -199,6 +199,12 @@ shared. SSH may leave desktop keyrings locked. If an agent needs a login,
 use its Linux login flow. Leave private Git access, pushes, full flake
 checks, staging and publishing to native NixOS.
 
+`sudo` takes your native password. Run `sudo true` on its own to check it.
+It changes the real installation, so keep it to logs, services and repairs
+in the guest. **Never run `nixos-rebuild`, `nixosctl stage`, `nixosctl
+cleanup` or `nix-collect-garbage` here, or remount `/boot` read/write.**
+Agents cannot use `sudo` without the password. Never type it in their panes.
+
 Close the terminal and reconnect with `Address`, SSH and
 `zellij attach agents` to check continuity. Disconnecting leaves the VM
 running. Every `agent-run` scope has a 12 GiB hard limit. Memory exhaustion
@@ -206,7 +212,10 @@ can still kill a process. The default split uses virtual CPUs 0–3 for user
 work and 4–5 for the Nix daemon. `trial-cpu quota` and `trial-cpu split`
 switch the tested modes until reboot. Neither reserves a physical Ryzen CCD.
 
-This is a headless session with the pinned CLI agents. Native Home Manager
+This is a headless session with your native shell and programs. Both boot
+entries belong to one generation, so a native update, or a program added to
+`home/dhilipsiva/packages.nix`, reaches the guest at its next start.
+Graphical programs have no display here. Native Home Manager
 activation, desktop services, Lucy and its hourly backup, Ollama, GPU and
 nightly machine updates stay out of the guest. SSH and the user manager
 see temporary read-only views of `~/.config/systemd/user` and

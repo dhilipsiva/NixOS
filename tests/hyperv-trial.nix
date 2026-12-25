@@ -45,6 +45,7 @@ pkgs.testers.runNixOSTest {
         return machine.succeed(ssh + "dhilipsiva@127.0.0.1 " + shlex.quote(cmd))
 
     if shared:
+        guest("test -n \"$FISH_VERSION\"")
         guest("test \"$NIXOS_HYPERV_SHARED\" = 1 && test ! -e ~/.config/systemd/user/lucy-backup.timer && ~/.local/libexec/nibli-lucy")
         guest("systemd-run --user --wait --pipe /home/dhilipsiva/.local/libexec/nibli-lucy")
         guest("systemctl --user show lucy-backup.timer -p LoadState --value | grep -x not-found")

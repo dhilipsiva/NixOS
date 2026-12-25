@@ -314,8 +314,8 @@
           modules = hostModules hostModule;
         };
 
-      # Only the headless workload is shared. No native desktop module is
-      # inherited by the Hyper-V specialisation.
+      # Only the headless workload is shared. The Hyper-V specialisation takes
+      # the native account's programs, but no native desktop module.
       guestModules = [
         ./hyperv/guest.nix
         {
@@ -331,21 +331,25 @@
     in
     {
       nixosConfigurations = {
-        desktop = mkHost {
-          imports = [
-            ./hosts/desktop
-            (import ./hyperv/boot-guard.nix { guest = false; })
-          ];
-          specialisation.hyperv = {
-            inheritParentConfig = false;
-            configuration.imports = sharedModules ++ [
-              ./hyperv/shared-boot.nix
-              ./hosts/desktop/filesystems.nix
-              inputs.sops-nix.nixosModules.sops
-              ./modules/nixos/sops.nix
+        desktop = mkHost (
+          { config, ... }:
+          {
+            imports = [
+              ./hosts/desktop
+              (import ./hyperv/boot-guard.nix { guest = false; })
             ];
-          };
-        };
+            specialisation.hyperv = {
+              inheritParentConfig = false;
+              configuration.imports = sharedModules ++ [
+                ./hyperv/shared-boot.nix
+                (import ./hyperv/shared-programs.nix { native = config; })
+                ./hosts/desktop/filesystems.nix
+                inputs.sops-nix.nixosModules.sops
+                ./modules/nixos/sops.nix
+              ];
+            };
+          }
+        );
         thinkpad = mkHost ./hosts/thinkpad;
         yoga = mkHost ./hosts/yoga;
       };
