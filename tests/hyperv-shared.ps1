@@ -91,16 +91,18 @@ function Get-VMFirmware { @{SecureBoot=$script:secure} }
 function Get-VMNetworkAdapter { @{SwitchName='Default Switch'; IPAddresses=@('172.18.1.23')} }
 function Get-VMSnapshot {}
 function Get-VMDvdDrive {}
+# Real Hyper-V describes a physical disk in Path. A virtual disk file has no DiskNumber.
+function Get-PhysicalPath($Number) { "Disk $Number 3815.45 GB Bus 0 Lun 0 Target 0" }
 function Get-VMHardDiskDrive {
     param($VM)
-    if ($VM -eq $script:foreign) { @{Path=$null; DiskNumber=$script:linux.Number} }
+    if ($VM -eq $script:foreign) { @{Path=(Get-PhysicalPath $script:linux.Number); DiskNumber=$script:linux.Number} }
     elseif ($script:attached) { $script:attached }
 }
 function Add-VMHardDiskDrive {
     param($VM,$ControllerType,$ControllerNumber,$ControllerLocation,$DiskNumber)
     if ($script:attached -or !$script:linux.IsOffline -or $DiskNumber -ne $script:linux.Number) { throw 'Unsafe attach' }
     $script:events += 'attach'
-    $script:attached = [pscustomobject]@{Path=$null;DiskNumber=$DiskNumber;ControllerType=$ControllerType;ControllerNumber=$ControllerNumber;ControllerLocation=$ControllerLocation}
+    $script:attached = [pscustomobject]@{Path=(Get-PhysicalPath $DiskNumber);DiskNumber=$DiskNumber;ControllerType=$ControllerType;ControllerNumber=$ControllerNumber;ControllerLocation=$ControllerLocation}
 }
 function Remove-VMHardDiskDrive {
     param($VMHardDiskDrive)
@@ -201,6 +203,10 @@ $script:crash = $false
 $script:registered.State = 'Off'
 $script:attached.DiskNumber = $script:osDisk.Number
 Deny Start 'unexpected attachment'
+$script:attached.DiskNumber = $null
+$script:attached.Path = 'C:\unknown.vhdx'
+Deny Start 'unexpected attachment'
+$script:attached.Path = Get-PhysicalPath 9
 $script:attached.DiskNumber = 9
 & $run Start
 & $run Stop

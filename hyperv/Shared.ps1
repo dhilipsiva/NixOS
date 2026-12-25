@@ -130,7 +130,9 @@ function Get-Attachment($VM, $Disk) {
     $drives = @(Get-VMHardDiskDrive -VM $VM)
     if (!$drives.Count) { return }
     $drive = $drives[0]
-    if ($drives.Count -ne 1 -or !$Disk.IsOffline -or $drive.Path -or
+    # Hyper-V fills Path for a physical disk too ("Disk 0 3815.45 GB Bus 0 Lun 0
+    # Target 0"). Only a virtual disk file has no DiskNumber.
+    if ($drives.Count -ne 1 -or !$Disk.IsOffline -or
         $null -eq $drive.DiskNumber -or $drive.DiskNumber -ne $Disk.Number -or
         $drive.ControllerType -ne 'SCSI' -or $drive.ControllerNumber -ne 0 -or
         $drive.ControllerLocation -ne 0) { throw 'Unexpected attachment. Inspect manually.' }
