@@ -92,7 +92,7 @@ $folder = Join-Path $env:LOCALAPPDATA "NixOS-Shared-$rev"
 New-Item -ItemType Directory -Path $folder -ErrorAction Stop
 Set-Location -LiteralPath $folder
 Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/dhilipsiva/NixOS/$rev/hyperv/Shared.ps1" -OutFile .\Shared.ps1
-$expected = '14af57cd77164fa86b5b05521109ae8a28dab39da43f6deae6bd77ac29d843a7'
+$expected = 'bcbd2223eff2a7fb851faea2e674142572314265ec0bcd210a90bca7775c697b'
 if ((Get-FileHash .\Shared.ps1 -Algorithm SHA256).Hash -ne $expected) { throw 'Unexpected helper file' }
 Get-Content .\Shared.ps1
 ```
@@ -121,19 +121,19 @@ Boot is off only in this Generation 2 VM. Keep the registered VM and its ID.
 
 ## 4. Start under supervision
 
-In administrator PowerShell from that directory, check the VM and open
-its console **while it is off**. Keep VMConnect visible. Use a second
-administrator window in the same folder for `Start` if needed.
+In administrator PowerShell from that directory, start the VM, then open
+its console straight away. **Don't open the console while the VM is off.**
+Its own Start button skips the helper and runs the VM without the SSD.
 
 ```powershell
 .\Shared.ps1 Check
-vmconnect.exe localhost NixOS-Shared
 .\Shared.ps1 Start
+vmconnect.exe localhost NixOS-Shared
 ```
 
 Only `Start` [takes the verified SSD offline in Windows](https://learn.microsoft.com/en-us/powershell/module/storage/set-disk),
 rechecks it and [attaches it to virtual SCSI](https://learn.microsoft.com/en-us/powershell/module/hyper-v/add-vmharddiskdrive).
-**Immediately focus VMConnect and hold Space** for the boot menu. Choose
+**Hold Space in VMConnect as soon as it opens** for the boot menu. Choose
 the newest matching **Generation N-hyperv**. Never choose an old generation,
 the ordinary desktop or recovery inside Hyper-V. The new boot entries check
 the platform before mounting root. Older entries have no such guard.
