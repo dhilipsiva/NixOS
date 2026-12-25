@@ -52,9 +52,10 @@ TABLE
 udevadm settle
 mkfs.fat -F 32 -n HVESP /dev/sda1
 mkfs.ext4 -L HVTRIAL /dev/sda2
-mount /dev/sda2 /mnt
+# mount asks udev for the type, and udev may not have rescanned these yet. Name it.
+mount -t ext4 /dev/sda2 /mnt
 mkdir -p /mnt/boot
-mount -o umask=0077 /dev/sda1 /mnt/boot
+mount -t vfat -o umask=0077 /dev/sda1 /mnt/boot
 
 # Keep the build and its temporary files on the VHDX, away from the live ISO's RAM overlay.
 export TMPDIR

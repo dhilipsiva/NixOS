@@ -38,3 +38,7 @@ sed -n "/^sfdisk .*<<'TABLE'/,/^TABLE$/p" "$src" | sed '1d;$d' > layout
 sfdisk --no-act blank < layout > plan
 grep -q 'EFI System' plan
 grep -q 'Linux filesystem' plan
+
+# A mount without a type fails on the ISO while udev is still catching up.
+grep -qx 'mount -t ext4 /dev/sda2 /mnt' "$src"
+grep -qx 'mount -t vfat -o umask=0077 /dev/sda1 /mnt/boot' "$src"
